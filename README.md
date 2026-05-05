@@ -14,12 +14,9 @@ LinuStore is a full-stack e-commerce application built with Next.js and Stripe, 
 - [Project Structure](#project-structure)
 - [Installation & Setup](#installation--setup)
 - [Running the Project](#running-the-project)
-- [Environment Variables](#environment-variables)
 - [How It Works](#how-it-works)
 - [Key Components](#key-components)
-- [API Routes](#api-routes)
-- [Known Issues & TODOs](#known-issues--todos)
-- [Deployment](#deployment)
+- [Pre-deployment](#Pre-deployment)
 
 ---
 
@@ -60,15 +57,6 @@ LinuStore is a modern e-commerce storefront that enables users to browse, select
 - Progressive image enhancement with medium-resolution images
 - Optimized font loading
 - Responsive design for all devices
-
-### Additional Pages
-- Contact form (structure ready for backend integration)
-- Newsletter signup component
-- FAQ page (placeholder for content)
-- 404 error page
-- Error boundary page
-
----
 
 ## 🛠️ Tech Stack
 
@@ -193,20 +181,6 @@ Runs the production build locally
 npm run lint
 ```
 Runs ESLint to check code quality
-
----
-
-## 🔐 Environment Variables
-
-The application requires two environment variables:
-
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `STRIPE_SECRET_KEY` | Your Stripe secret API key for server-side payments | Yes |
-| `NEXT_PUBLIC_BASE_URL` | Base URL of your application (used for redirects) | Yes |
-
-**Note**: `NEXT_PUBLIC_` prefix makes variables available to the browser. Keep secret keys private.
-
 ---
 
 ## 🔄 How It Works
@@ -271,53 +245,6 @@ Newsletter signup form (structure ready for backend)
 
 ---
 
-## 📡 API Routes
-
-### `GET /api/products`
-Fetches all active products and prices from Stripe
-
-**Response Example**:
-```json
-[
-  {
-    "id": "prod_123",
-    "name": "React JS Sticker",
-    "description": "High-quality sticker...",
-    "prices": [
-      {
-        "id": "price_456",
-        "unit_amount": 500,
-        "currency": "usd"
-      }
-    ]
-  }
-]
-```
-
-### `POST /api/checkout`
-Creates a Stripe checkout session
-
-**Request Body**:
-```json
-{
-  "lineItems": [
-    {
-      "price": "price_123",
-      "quantity": 2
-    }
-  ]
-}
-```
-
-**Response**: Stripe session object with payment URL
-
----
-
-### Current Limitations
-- ❌ **Contact Form**: Form displays but has no submit handler - not connected to email service
-- ❌ **Newsletter Signup**: EmailInput component is non-functional - no backend integration
-- ❌ **FAQ Page**: Currently a placeholder page - needs content implementation
-
 ### Future Improvements
 - [ ] Implement contact form backend integration
 - [ ] Connect newsletter signup to email service
@@ -332,22 +259,7 @@ Creates a Stripe checkout session
 
 ---
 
-## 🚀 Deployment
 
-### Recommended: Vercel
-
-Vercel (creators of Next.js) is the easiest deployment option:
-
-1. Push your code to GitHub
-2. Connect your repository to [Vercel](https://vercel.com)
-3. Set environment variables in Vercel dashboard
-4. Deploy with a single click
-
-### Other Options
-- **AWS**: Using EC2, Lambda, or Amplify
-- **Heroku**: Using buildpacks
-- **DigitalOcean**: Using App Platform
-- **Self-hosted**: Any Node.js server
 
 ### Pre-deployment Checklist
 - [ ] Set production Stripe keys
@@ -378,31 +290,6 @@ Vercel (creators of Next.js) is the easiest deployment option:
 - Check `npm run dev` terminal for server errors
 - Use `console.error()` for error tracking
 - Inspect Stripe webhook logs for payment issues
-
----
-
-## 📝 License
-
-This project is private. All rights reserved.
-
----
-
-## 👤 Author
-
-Built by **Sunil Tenali**
-
-- 🔗 [Portfolio](https://sunil-varma-portfolio.netlify.app/)
-- 💻 [GitHub](https://github.com/Sunil-Tenali)
-- 💼 [LinkedIn](https://www.linkedin.com/in/sunil-varma-tenali)
-
----
-
-## 📞 Support
-
-For issues or questions:
-1. Check the [Known Issues & TODOs](#known-issues--todos) section
-2. Review the project structure and comments
-3. Contact the author through the portfolio or GitHub
 
 ---
 
