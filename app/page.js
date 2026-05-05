@@ -7,7 +7,7 @@ import Products from "../components/products.jsx";
  */
 export async function getProducts() {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
-  const response = await fetch(baseUrl + '/api/products');
+  const response = await fetch(baseUrl + 'api/products');
   const products = await response.json();
 
   return products;
